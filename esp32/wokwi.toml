@@ -1,0 +1,12 @@
+[wokwi]
+version  = 1
+firmware = "build/staging.ino.elf"
+elf      = "build/staging.ino.elf"
+
+[[networks]]
+type = "wifi"
+ssid = "Wokwi-GUEST"
+password = ""
+
+[runtime]
+ignore_modbus = true

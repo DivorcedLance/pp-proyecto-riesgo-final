@@ -1,0 +1,29 @@
+# =============================================================================
+#  Sistema Inteligente de Riego -- Edge AI -- Parques Urbanos
+#  UNMSM FISI -- Practicas Pre-Profesionales
+# =============================================================================
+
+# ---- Servidor web ----
+Flask==3.0.3
+flask-cors==4.0.1
+
+# ---- Carga del .env ----
+python-dotenv==1.0.1
+
+# ---- Datos y calculo numerico ----
+numpy==2.1.1
+pandas==2.2.3
+
+# ---- Machine Learning (entrenamiento offline del DT) ----
+scikit-learn==1.6.0
+joblib==1.5.2
+
+# ---- Dashboard Streamlit (seccion 11.7 del documento) ----
+streamlit==1.58.0
+plotly==6.4.0
+
+# ---- Tests ----
+pytest==9.1.1
+
+# ---- Integracion HTTP con Firebase / Telegram ----
+requests==2.32.3

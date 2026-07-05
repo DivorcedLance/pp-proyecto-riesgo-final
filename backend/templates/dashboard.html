@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ── Banner principal de estado ────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero-icon" id="hero-icon">💧</div>
+  <div class="hero-body">
+    <h1 class="hero-title" id="hero-title">Sin telemetría</h1>
+    <p class="hero-sub" id="hero-sub">Esperando primera lectura del nodo ESP32...</p>
+  </div>
+  <div class="hero-valve" id="hero-valve">
+    <div class="valve-pill off" id="hero-pill">OFF</div>
+  </div>
+</section>
+
+<!-- ── KPIs en vivo ──────────────────────────────────────────────────── -->
+<section class="kpi-row">
+  <div class="kpi" id="kpi-soil">
+    <div class="kpi-head">
+      <span class="kpi-icon">💧</span>
+      <span class="kpi-label">Humedad de Suelo</span>
+    </div>
+    <div class="kpi-value" id="kpi-soil-value">--</div>
+    <div class="kpi-foot">
+      <span class="kpi-sub" id="kpi-soil-sub">esperando telemetria</span>
+      <svg class="kpi-spark" id="kpi-soil-spark" viewBox="0 0 100 20" preserveAspectRatio="none"></svg>
+    </div>
+  </div>
+  <div class="kpi" id="kpi-temp">
+    <div class="kpi-head">
+      <span class="kpi-icon">🌡️</span>
+      <span class="kpi-label">Temperatura</span>
+    </div>
+    <div class="kpi-value" id="kpi-temp-value">--</div>
+    <div class="kpi-foot">
+      <span class="kpi-sub" id="kpi-temp-sub">esperando telemetria</span>
+      <svg class="kpi-spark" id="kpi-temp-spark" viewBox="0 0 100 20" preserveAspectRatio="none"></svg>
+    </div>
+  </div>
+  <div class="kpi" id="kpi-hum">
+    <div class="kpi-head">
+      <span class="kpi-icon">☁️</span>
+      <span class="kpi-label">Humedad del Aire</span>
+    </div>
+    <div class="kpi-value" id="kpi-hum-value">--</div>
+    <div class="kpi-foot">
+      <span class="kpi-sub" id="kpi-hum-sub">sensor DHT22</span>
+      <svg class="kpi-spark" id="kpi-hum-spark" viewBox="0 0 100 20" preserveAspectRatio="none"></svg>
+    </div>
+  </div>
+  <div class="kpi" id="kpi-edge">
+    <div class="kpi-head">
+      <span class="kpi-icon">🤖</span>
+      <span class="kpi-label">Edge AI</span>
+    </div>
+    <div class="kpi-value" id="kpi-edge-value">--</div>
+    <div class="kpi-foot">
+      <span class="kpi-sub" id="kpi-edge-sub">DT(8) · 147 nodos</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Override + Telegram ──────────────────────────────────────────── -->
+<section class="grid-2">
+  <div class="card">
+    <div class="card-head">
+      <h2 class="card-title">🎛️ Override Manual</h2>
+      <span class="card-tag" id="override-status">inactivo</span>
+    </div>
+    <p class="card-help">El ESP32 consulta este override cada 3 s. Funciona aunque no haya WiFi.</p>
+    <label class="field">
+      <span>Duración del riego (segundos)</span>
+      <input type="number" id="override-duration" min="1" max="3600" value="120" step="10">
+    </label>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="btn-override-on">💧 Forzar Riego</button>
+      <button class="btn btn-danger"  id="btn-override-off">⛔ Detener Riego</button>
+    </div>
+    <div id="override-msg" class="msg"></div>
+    <div id="override-active" class="override-active"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h2 class="card-title">💬 Bot de Telegram</h2>
+      <span class="card-tag" id="bot-status-tag">--</span>
+    </div>
+    <p class="card-help">El bot responde a los comandos del personal municipal. Webhook en <code>POST /api/telegram/webhook</code>.</p>
+    <table class="cmd-table">
+      <tr><td><code>/regar 60</code></td><td>Abrir válvula 60 s</td></tr>
+      <tr><td><code>/regar</code></td><td>Abrir válvula 120 s (default)</td></tr>
+      <tr><td><code>/detener</code></td><td>Cerrar válvula</td></tr>
+      <tr><td><code>/estado</code></td><td>Última telemetría del nodo</td></tr>
+    </table>
+    <div class="bot-status" id="bot-status">Bot no configurado (sin TELEGRAM_BOT_TOKEN)</div>
+  </div>
+</section>
+
+<!-- ── Modelo Edge AI ───────────────────────────────────────────────── -->
+<section class="card card-accent">
+  <div class="card-head">
+    <h2 class="card-title">🧠 Modelo Edge AI</h2>
+    <span class="card-tag accent">TinyML</span>
+  </div>
+  <div class="model-grid">
+    <div class="model-stat">
+      <span class="model-stat-value">91.08 %</span>
+      <span class="model-stat-label">Accuracy</span>
+    </div>
+    <div class="model-stat">
+      <span class="model-stat-value">147</span>
+      <span class="model-stat-label">Nodos del árbol</span>
+    </div>
+    <div class="model-stat">
+      <span class="model-stat-value">15.9 KB</span>
+      <span class="model-stat-label">Flash (0.4 % del ESP32)</span>
+    </div>
+    <div class="model-stat">
+      <span class="model-stat-value">8</span>
+      <span class="model-stat-label">Profundidad máx</span>
+    </div>
+    <div class="model-stat">
+      <span class="model-stat-value">3</span>
+      <span class="model-stat-label">Features</span>
+    </div>
+    <div class="model-stat">
+      <span class="model-stat-value">&lt; 20 ms</span>
+      <span class="model-stat-label">Latencia inferencia</span>
+    </div>
+  </div>
+  <p class="card-help" style="margin-top: 16px;">
+    <strong>Algoritmo:</strong> Decision Tree Classifier (max_depth=8) exportado como código C puro en
+    <code>modelo_edge.h</code>. Sin librerías externas, sin memoria dinámica.
+    Función: <code>predict(soil_moisture, temperature, time) → {0, 1}</code>.
+  </p>
+  <div class="features-row">
+    <div class="feature-chip">Soil Moisture <span class="feature-r">r = -0.32</span></div>
+    <div class="feature-chip">Temperature <span class="feature-r">r = +0.30</span></div>
+    <div class="feature-chip">Time <span class="feature-r">r = -0.26</span></div>
+  </div>
+</section>
+
+<!-- ── Historial ────────────────────────────────────────────────────── -->
+<section class="card">
+  <div class="card-head">
+    <h2 class="card-title">📊 Historial Reciente</h2>
+    <span class="card-tag" id="history-count">0 lecturas</span>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table" id="history-table">
+      <thead>
+        <tr>
+          <th>Hora</th>
+          <th>Suelo %</th>
+          <th>Temp °C</th>
+          <th>Aire %</th>
+          <th>Válvula</th>
+          <th>Origen</th>
+        </tr>
+      </thead>
+      <tbody id="history-body">
+        <tr><td colspan="6" class="empty">Sin datos aún</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ── Inmunidad offline ───────────────────────────────────────────── -->
+<section class="card">
+  <div class="card-head">
+    <h2 class="card-title">🛡️ Inmunidad a Fallos de Red</h2>
+    <span class="card-tag success">Edge-first</span>
+  </div>
+  <p class="card-help">El sistema decide en el sitio. La nube se usa solo para observabilidad y control manual.</p>
+  <table class="immunity-table">
+    <tr><td class="immunity-icon">📶</td><td><b>WiFi disponible</b></td><td>Riega + telemetría + alerta Telegram</td></tr>
+    <tr><td class="immunity-icon">📵</td><td><b>Corte de internet</b></td><td class="ok">Riega igual (decisión local del DT)</td></tr>
+    <tr><td class="immunity-icon">🖥️</td><td><b>Servidor Flask caído</b></td><td class="ok">Riega igual (sin dependencia)</td></tr>
+    <tr><td class="immunity-icon">🔥</td><td><b>Firebase inaccesible</b></td><td class="ok">Riega igual (solo pierde historial)</td></tr>
+    <tr><td class="immunity-icon">🤖</td><td><b>Telegram no disponible</b></td><td class="ok">Riega igual (solo pierde notificación)</td></tr>
+  </table>
+</section>
+
+{% endblock %}

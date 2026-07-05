@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1b2a">
+  <title>{% block title %}Riego Edge AI · Parques Urbanos{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ctext y='14' font-size='14'%3E💧%3C/text%3E%3C/svg%3E">
+</head>
+<body data-firebase-url="{{ firebase_url or '' }}" data-node-id="">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">💧</div>
+      <div class="brand-text">
+        <span class="brand-title">Riego Edge AI</span>
+        <span class="brand-sub">Parques Urbanos · UNMSM FISI</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="node-badge" class="badge" hidden>--</span>
+      <span id="conn-indicator" class="conn-indicator offline" title="Estado del backend">
+        <span class="conn-dot"></span>
+        <span id="conn-text">conectando...</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>UNMSM · FISI · Prácticas Pre-Profesionales · Grupo 2</span>
+    <span id="last-update">--</span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

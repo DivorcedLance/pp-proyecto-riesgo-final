@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtualenv
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+
+# Datasets generados
+TARP.csv
+*.csv
+data_mining/dataset/TARP.csv
+
+# Modelos serializados (regenerables)
+*.pkl
+*.joblib
+*.h5
+
+# Arduino / Wokwi
+esp32/build/
+esp32/staging/
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
