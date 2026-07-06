@@ -1,86 +1,59 @@
 {
   "version": 1,
-  "author": "Grupo 2 - ParqueRiego Cono Sur (rework)",
+  "author": "Grupo 2 - ParqueRiego Cono Sur",
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 80, "left": 60, "attrs": {} },
     {
+      "type": "wokwi-potentiometer",
+      "id": "pot",
+      "top": -20.5,
+      "left": 307,
+      "attrs": { "value": "0.55" }
+    },
+    {
       "type": "wokwi-dht22",
       "id": "dht",
-      "top": -182.1,
+      "top": -76.5,
       "left": -34.2,
       "attrs": { "temperature": "27", "humidity": "62" }
     },
     {
-      "type": "wokwi-potentiometer",
-      "id": "pot",
-      "top": -1.3,
-      "left": -221,
-      "attrs": { "value": "0.55" }
-    },
-    {
       "type": "wokwi-relay-module",
       "id": "relay",
-      "top": 86.6,
+      "top": 134.6,
       "left": 422.4,
       "attrs": { "channel": "1" }
     },
     {
       "type": "wokwi-led",
       "id": "valve",
-      "top": 240,
-      "left": 440,
+      "top": 246,
+      "left": 435.8,
       "attrs": { "color": "blue", "label": "VALVULA" }
     },
     {
       "type": "wokwi-resistor",
       "id": "r1",
-      "top": 282.35,
-      "left": 307.2,
+      "top": 301.55,
+      "left": 432,
       "attrs": { "value": "330" }
-    },
-    { "type": "wokwi-lcd2004", "id": "lcd", "top": 363.16, "left": 64, "attrs": {} },
-    {
-      "type": "wokwi-buzzer",
-      "id": "buz",
-      "top": 223.2,
-      "left": -113.4,
-      "attrs": { "volume": "0.05" }
     }
   ],
   "connections": [
-    [ "esp:5V", "dht:VCC", "red", [ "h-26.21", "v-291.2", "h-57.6" ] ],
-    [ "esp:GND.1", "dht:GND", "black", [ "h-55.01", "v-243.2" ] ],
-    [ "esp:4", "dht:SDA", "green", [ "v-214.4", "h-84.06" ] ],
-
-    [ "esp:3V3", "pot:VCC", "red", [ "h-141.41", "v6.4", "h-85.6" ] ],
-    [ "esp:GND.2", "pot:GND", "black", [ "v0" ] ],
-    [ "esp:34", "pot:SIG", "orange", [ "h-237.41", "v-3.2", "h0.4" ] ],
-
+    [ "esp:3V3", "pot:VCC", "red", [ "h-35.81", "v-22.4", "h327.2" ] ],
+    [ "esp:GND.1", "pot:GND", "black", [ "h-26.21", "v102.4", "h297.6" ] ],
+    [ "esp:4", "pot:SIG", "orange", [ "v-3.2", "h-237.41", "h-105.35" ] ],
+    [ "esp:5V", "dht:VCC", "red", [ "h-16.61", "v16", "h192" ] ],
+    [ "esp:GND.2", "dht:GND", "black", [ "h108.04", "v-3.2" ] ],
+    [ "esp:5", "dht:SDA", "green", [ "h88.84", "v-137.6", "h-259.3" ] ],
     [ "esp:5V.1", "relay:VCC", "red", [ "v0" ] ],
-    [ "esp:GND.3", "relay:GND", "black", [ "h60.04", "v-3.2", "h172.8", "v-47.6" ] ],
-    [ "esp:26", "relay:IN", "blue", [ "h-64.61", "v-147.2", "h355.2", "v77" ] ],
-
-    [ "esp:5V", "relay:COM", "red", [ "h-74.21", "v-252.8", "h503.6" ] ],
-    [ "relay:NO", "valve:A", "red", [ "v0" ] ],
-    [ "valve:C", "r1:1", "orange", [ "v0" ] ],
-    [ "r1:2", "esp:GND.4", "black", [ "v0" ] ],
-
-    [ "esp:25", "buz:1", "purple", [ "h-45.41", "v179.2", "h-105.6" ] ],
-    [ "esp:GND.5", "buz:2", "black", [ "v0" ] ],
-
-    [ "esp:5V",  "lcd:VDD", "red",    [ "v0" ] ],
-    [ "esp:GND.6","lcd:VSS", "black",  [ "v0" ] ],
-    [ "esp:GND.6","lcd:V0",  "black",  [ "v0" ] ],
-    [ "esp:GND.6","lcd:RW",  "black",  [ "v0" ] ],
-    [ "esp:GND.6","lcd:K",   "black",  [ "v0" ] ],
-    [ "esp:5V",   "lcd:A",   "red",    [ "v0" ] ],
-    [ "esp:16",   "lcd:RS",  "orange", [ "v0" ] ],
-    [ "esp:17",   "lcd:E",   "yellow", [ "v0" ] ],
-    [ "esp:18",   "lcd:D4",  "green",  [ "v0" ] ],
-    [ "esp:19",   "lcd:D5",  "blue",   [ "v0" ] ],
-    [ "esp:21",   "lcd:D6",  "purple", [ "v0" ] ],
-    [ "esp:22",   "lcd:D7",  "gray",   [ "v0" ] ]
+    [ "esp:GND.3", "relay:GND", "black", [ "v-3.2", "h60.04", "h172.8", "v10" ] ],
+    [ "esp:8", "relay:IN", "blue", [ "h-64.61", "v-147.2", "h355.2", "v77" ] ],
+    [ "esp:5V", "relay:COM", "red", [ "h-35.81", "v35.2", "h547.2", "v-200.2" ] ],
+    [ "relay:NO", "valve:A", "red", [ "h30", "v155.4" ] ],
+    [ "valve:C", "r1:1", "orange", [ "v6", "h-147.8" ] ],
+    [ "r1:2", "esp:GND.4", "black", [ "v0" ] ]
   ],
   "dependencies": {}
 }

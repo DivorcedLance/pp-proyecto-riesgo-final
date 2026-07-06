@@ -1,30 +1,29 @@
 // ============================================================================
-//  secrets.h -- Credenciales (plantilla)
+//  secrets.h -- Credenciales para Wokwi (SIMULACION, no commitear)
 // ============================================================================
-//  Si no existe, el sketch usa valores por defecto (compatibles con Wokwi).
-//  En produccion, copiar `secrets.h.example` como `secrets.h` y rellenar.
+//  Wokwi usa la red WiFi-GUEST por defecto. NO usar las credenciales reales.
+//  Backend de desarrollo de Convex (no prod).
 // ============================================================================
 
 #ifndef SECRETS_H
 #define SECRETS_H
 
-#ifndef WIFI_SSID
-  #define WIFI_SSID     "Wokwi-GUEST"
-#endif
-#ifndef WIFI_PASSWORD
-  #define WIFI_PASSWORD ""
-#endif
-#ifndef CONVEX_URL
-#define CONVEX_URL "https://capable-tortoise-595.convex.site"
-#endif
-#ifndef NODE_ID
-  #define NODE_ID       "ESP32_PARQUE_01"
-#endif
-#ifndef CONVEX_API_KEY
-  #define CONVEX_API_KEY ""
-#endif
-#ifndef FIRMWARE_VERSION
-  #define FIRMWARE_VERSION "wokwi-dt12-edge-v2"
-#endif
+// --- WiFi (Wokwi usa WiFi-GUEST por defecto, no se usa en la simulacion) ---
+#define WIFI_SSID     "Wokwi-GUEST"
+#define WIFI_PASSWORD ""
+
+// --- Backend Convex (DEV - simulacion) ---
+// Para apuntar a prod, cambia a:
+//   https://industrious-clownfish-507.convex.site
+#define CONVEX_URL    "https://capable-tortoise-595.convex.site"
+
+// --- Identidad del nodo (Wokwi usa ID distinto al fisico) ---
+#define NODE_ID       "ESP32_WOKWI_01"
+
+// --- Token (vacio por ahora) ---
+#define CONVEX_API_KEY  ""
+
+// --- Version del firmware (simulacion) ---
+#define FIRMWARE_VERSION  "wokwi-v1"
 
 #endif // SECRETS_H

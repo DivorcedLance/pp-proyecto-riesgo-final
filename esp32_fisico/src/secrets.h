@@ -1,29 +1,31 @@
 // ============================================================================
-//  secrets.h -- Credenciales del ESP32 fisico
+//  secrets.h -- Credenciales REALES del ESP32 (gitignored)
 // ============================================================================
-//  Este archivo es para el ESP32 FISICO conectado por USB.
-//  No es el mismo que /esp32/src/secrets.h (que es para Wokwi).
+//  Este archivo NO debe commitearse (esta en .gitignore).
+//  Plantilla en secrets.h.example.
+//
+//  WiFi:     Note 14 / idiomas123
+//  Backend:  Convex prod
+//  Nodo:     ESP32_FISICO_01
 // ============================================================================
 
 #ifndef SECRETS_H
 #define SECRETS_H
 
 // --- WiFi ---
-// Red WiFi a la que se conecta el ESP32 fisico
-#define WIFI_SSID     "ELIZABETH MARIA"
-#define WIFI_PASSWORD "AZUCENA26"
+#define WIFI_SSID     "Note 14"
+#define WIFI_PASSWORD "idiomas123"
 
-// --- Endpoint del backend (Convex) ---
-// MISMA URL que usa la simulacion de Wokwi
-#define CONVEX_URL    "https://capable-tortoise-595.convex.site"
+// --- Backend Convex (produccion) ---
+#define CONVEX_URL    "https://industrious-clownfish-507.convex.site"
 
-// --- Identidad del nodo (diferente del simulado) ---
+// --- Identidad del nodo ---
 #define NODE_ID       "ESP32_FISICO_01"
 
 // --- Token (vacio por ahora) ---
 #define CONVEX_API_KEY  ""
 
 // --- Version del firmware ---
-#define FIRMWARE_VERSION  "wokwi-fisico-v1"
+#define FIRMWARE_VERSION  "v1.0.0"
 
 #endif // SECRETS_H
