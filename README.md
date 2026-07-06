@@ -13,6 +13,7 @@ Sistema de **riego inteligente para parques urbanos** del Cono Sur de Lima, Per�
 | **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** | Diagrama global, componentes, flujo de datos, decisiones de diseño |
 | **[docs/SERVER.md](docs/SERVER.md)** | Next.js 14, Convex (schema, queries, mutations, HTTP), deploy en Vercel |
 | **[docs/ESP32.md](docs/ESP32.md)** | Firmware del ESP32, BOM, conexiones, implementación en parque real, simulación Wokwi |
+| **[docs/COMPRA.md](docs/COMPRA.md)** | 🛒 Guía de compra e instalación paso a paso (lista de componentes en S/. PEN con links peruanos) |
 | **[DEPLOY_VERCEL.md](DEPLOY_VERCEL.md)** | Paso a paso para deploy a Vercel + Convex prod |
 | **[data_mining/README.md](data_mining/README.md)** | Pipeline de ML: dataset, entrenamiento, exportación a C |
 
@@ -85,7 +86,9 @@ Ver [DEPLOY_VERCEL.md](DEPLOY_VERCEL.md).
 │   ├── ARCHITECTURE.md          # Arquitectura global
 │   ├── SERVER.md                # Next + Convex
 │   ├── ESP32.md                 # ESP32 + componentes + Wokwi
+│   ├── COMPRA.md                # Guía de compra e instalación (S/. PEN)
 │   └── esp32/                   # Imágenes / diagramas adjuntos
+│       └── wiring-diagram.svg   # Diagrama de conexión del ESP32
 │
 ├── DEPLOY_VERCEL.md             # Guía de deploy
 └── README.md                    # Este archivo

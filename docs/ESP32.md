@@ -111,22 +111,32 @@ El ESP32 evalúa los schedules en cada loop: si la hora actual coincide y el `da
 ## Componentes físicos (BOM)
 
 > **Sin pantalla LCD ni buzzer** — el sistema es 100% telegestionado desde la UI web.
+>
+> **Nota**: El ESP32-S3, cable USB-C y batería NO se cuentan (asumimos que ya los tienes). Para una lista detallada en Soles peruanos con links de compra, ver [`COMPRA.md`](COMPRA.md).
 
-| # | Componente | Especificación | Cant | Precio (USD) | Dónde comprar |
+| # | Componente | Especificación | Cant | Precio (S/.) | Link |
 |---|---|---|---|---|---|
-| 1 | **ESP32-S3 Dev Module** | 4 MB flash, 512 KB RAM, WiFi 2.4 GHz, USB-C | 1 | $8.00 | AliExpress, Amazon, MercadoLibre |
-| 2 | **Capacitive Soil Moisture v1.2 (HW-080)** | Salida analógica 0–3V, sin corrosión | 1 | $1.50 | AliExpress, MercadoLibre |
-| 3 | **DHT22 (AM2302)** | Temp −40 a 80°C, HR 0–100%, OneWire, ±0.5°C | 1 | $2.50 | AliExpress, MercadoLibre |
-| 4 | **Sensor de lluvia YL-83 / FC-37** | Salida digital (LOW = lluvia), placa comparadora LM393 | 1 | $1.00 | AliExpress, MercadoLibre |
-| 5 | **Módulo relé 5V 1 canal (active-LOW)** | Bobina 5V, contactos 250VAC/10A o 30VDC/10A | 1 | $1.00 | AliExpress, MercadoLibre |
-| 6 | **Electroválvula solenoide 12V DC 1/2"** | Normalmente cerrada (NC), 12V DC, ≥0.5A, rosca 1/2" NPT | 1 | $6.00 | MercadoLibre, AliExpress, tiendas de riego |
-| 7 | **Fuente de alimentación 12V DC ≥1A** | Switching, IP65 (intemperie), 12V/1A mínimo | 1 | $5.00 | Tiendas de electrónica |
-| 8 | **Protoboard 400 puntos** | Para prototipado | 1 | $2.00 | Cualquier tienda |
-| 9 | **Cables Dupont (M-M, M-H, H-H)** | Set de 40 cables 20cm | 1 | $2.00 | Cualquier tienda |
-| 10 | **Resistor 10 kΩ 1/4W** | Pull-up del DHT22 a 3.3V | 1 | $0.05 | Cualquier tienda |
-| 11 | **Carcasa IP65** | Plástica, ≥15×10×8 cm, con prensaestopas | 1 | $4.00 | Tiendas de electrónica |
-| 12 | **Conector impermeable para válvula** | Rosca 1/2", para manguera de riego 1/2" o 3/4" | 2 | $1.00 | Tiendas de riego |
-|   | **TOTAL** |   |   | **≈ $33** |   |
+| 1 | **HW-080 Soil Moisture v1.2** | Capacitivo, salida analógica 0–3.3V, sin corrosión | 1 | 15.00 | [intecx](https://store.intecx.com.pe/product/sensor-de-humedad-de-suelo-capacitivo-v1-2/) |
+| 2 | **DHT22 (AM2302)** | Temp −40 a 80°C, HR 0–100%, OneWire, ±0.5°C | 1 | 25.00 | [electromania](https://www.electromania.pe/producto/sensor-de-temperatura-y-humedad-am2302/) |
+| 3 | **YL-83 / FC-37 Rain Sensor** | Salida digital (LOW = lluvia), placa comparadora LM393 | 1 | 10.00 | [naylamp](https://naylampmechatronics.com/sensores/216-sensor-de-lluvia-y-nieve-fc-37.html) |
+| 4 | **Módulo relé 5V 1 canal (active-LOW)** | Bobina 5V, contactos 10A / 250VAC | 1 | 4.00 | [electromania](https://www.electromania.pe/producto/modulo-rele-de-1-canal/) |
+| 5 | **Electroválvula solenoide 12V DC 1/2"** | Normalmente cerrada (NC), 12V DC, ≥0.5A, rosca 1/2" NPT | 1 | 26.00 | [naylamp](https://naylampmechatronics.com/valvulas/975-valvula-solenoide-1p2-pulg-12vdc-bp-nc.html) |
+| 6 | **Fuente de alimentación 12V DC ≥1A** | Switching, IP65, 220V AC → 12V DC | 1 | 10.00 | [naylamp](https://naylampmechatronics.com/fuentes-switching-ac-dc/831-fuente-de-alimentacion-dc-12v-1a.html) |
+| 7 | **Carcasa IP65 (15×10×8 cm)** | Plástica sellada, con prensaestopas | 1 | 20.00 | [electromania](https://www.electromania.pe/producto/valvula-solenoide-12v-1-2-fpd-270a/) |
+| 8 | **Protoboard Mini 170 puntos** | 35×22 mm, 2 rieles + 17×10 | 1 | 3.00 | _sin link_ |
+| 9 | **Cables Dupont (M-M, M-H)** | Set de 40 cables 20cm | 1 | 10.00 | [westor](http://westor.pe/cable-para-protoboard-40-hilos-macho-macho-cp-40m-westor/) |
+| 10 | **Resistor 10 kΩ 1/4W** | Pull-up del DHT22 a 3.3V | 1 | 1.50 | _sin link_ |
+| 11 | **Diodo 1N4007** | Protección back-EMF del relé (si no viene integrado) | 1 | 1.50 | _sin link_ |
+| 12 | **Cinta de teflón (PTFE)** | Para sellar roscas 1/2" NPT | 1 | 1.50 | _sin link_ |
+| 13 | **Manguera de riego** | 1/2" o 3/4", ~3 m | 1 | 10.50 | _sin link_ |
+| 14 | **Gotero regulable con estaca** | Caudal 0-70 L/h | 1 | 2.50 | _sin link_ |
+| 15 | **Prensaestopas IP65 PG7 (×4)** | Para cables 3-6.5 mm | 1 | 1.50 | _sin link_ |
+| 16 | **Tubo termocontraíble (set 5)** | 2 mm y 4 mm de diámetro | 1 | 1.00 | _sin link_ |
+| 17 | **Bornera 2 polos (×2)** | Para conexiones 12V sin soldar | 1 | 1.00 | _sin link_ |
+| 18 | **Conector DC jack hembra** | 5.5×2.1 mm, para la fuente 12V | 1 | 2.00 | _sin link_ |
+|   | **TOTAL** |   |   | **S/. 146.00** |   |
+
+> **Asumimos que ya tienes**: ESP32-S3 Dev Module (~$8.00), cable USB-C, batería portátil para testing.
 
 ### Componentes opcionales (mejoras futuras)
 
