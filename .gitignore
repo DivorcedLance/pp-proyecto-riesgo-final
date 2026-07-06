@@ -1,45 +1,144 @@
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
+# ============================================================================
+#  .gitignore -- ParqueRiego Cono Sur (rework)
+# ============================================================================
 
-# Virtualenv
+# --- Python venv y artefactos ---
 .venv/
-venv/
-env/
-
-# Secrets
-.env
-
-# Datasets generados
-TARP.csv
-*.csv
-data_mining/dataset/TARP.csv
-
-# Modelos serializados (regenerables)
-*.pkl
-*.joblib
-*.h5
-
-# Arduino / Wokwi
-esp32/build/
-esp32/staging/
-
-# Tests
+.venv-old/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
+.tox/
+dist/
+build/
+*.egg
 
-# IDE
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# --- Datasets grandes (trackear solo metadatos) ---
+data_mining/datasets/raw/*.csv
+data_mining/datasets/raw/*.zip
+data_mining/datasets/raw/*.tar.gz
+data_mining/datasets/raw/*.parquet
+data_mining/datasets/processed/*.csv
+data_mining/datasets/processed/*.parquet
+# Pero trackear README.md y .gitkeep en raw
+!data_mining/datasets/raw/.gitkeep
+!data_mining/datasets/raw/README.md
+!data_mining/datasets/processed/.gitkeep
+!data_mining/datasets/processed/README.md
+
+# --- Modelos entrenados grandes (trackear solo metadatos) ---
+data_mining/models/*.pkl
+data_mining/models/*.joblib
+data_mining/models/*.onnx
+data_mining/models/*.tflite
+!data_mining/models/.gitkeep
+!data_mining/models/README.md
+
+# --- Node / Next.js ---
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+.npm
+.eslintcache
+.mps_*
+*.tsbuildinfo
+next-env.d.ts
+.swc/
+
+# --- Next.js build ---
+server/.next/
+server/out/
+server/build/
+server/.vercel
+server/.turbo
+
+# --- Convex ---
+server/.convex/
+*.convex.cloud-*
+
+# --- Entorno ---
+.env
+.env.local
+.env*.local
+!.env.example
+!.env.development
+!.env.production
+
+# --- Logs ---
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+logs/
+
+# --- Editor / OS ---
 .vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
 .idea/
 *.swp
 *.swo
-
-# OS
 .DS_Store
 Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+*.code-workspace
 
-# Logs
-*.log
+# --- AI agent artifacts (opencode, claude, aider, etc.) ---
+CLAUDE.md
+AGENTS.md
+*.agents/
+.claude/
+.aider*
+.cursorrules
+.windsurfrules
+.kiro/
+.gemini/
+skills-lock.json
+opencode.json
+
+# --- ESP32 build artifacts ---
+esp32/build/
+esp32/staging/
+esp32/.pio/
+esp32/secrets.h
+esp32/.vscode/c_cpp_properties.json
+esp32/.vscode/arduino.json
+esp32/.vscode/launch.json
+esp32_fisico/build/
+esp32_fisico/staging/
+esp32_fisico/secrets.h
+esp32_sim/__pycache__/
+
+# --- Reportes de mining grandes ---
+data_mining/reports/*.html
+data_mining/reports/*.pdf
+!data_mining/reports/.gitkeep
+
+# --- Secrets / keys ---
+*.pem
+*.key
+*.crt
+secrets/
+
+# --- Sesiones y temporales ---
+*.session
+my_session.json
+*.tmp
+*.bak

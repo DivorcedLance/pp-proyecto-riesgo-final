@@ -1,52 +1,143 @@
-# data_mining/  --  Pipeline de entrenamiento y comparativa
+# Data Mining — ParqueRiego Cono Sur
 
-Esta carpeta contiene todo lo necesario para reproducir el entrenamiento
-del modelo Edge AI y la comparativa de la Tabla 2 del documento.
+Pipeline de minería de datos y entrenamiento de modelos para el sistema de riego inteligente.
 
-## Contenido
+## Resumen
 
-| Archivo | Que hace |
+| | |
 |---|---|
-| `proyecto_ml_completo.py` | Entrena el Decision Tree (max_depth=8) sobre TARP y exporta `modelo_edge.h` (codigo C puro, 147 nodos). |
-| `modelo_edge.h`           | Copia del modelo entrenado (la misma que usa `backend/` y `esp32/`). |
-| `dataset/generar_tarp_sintetico.py` | Genera `TARP.csv` (100,000 muestras sinteticas) si no existe. |
-| `modelos/comparativa_modelos.py`   | Entrena las 6 configuraciones del MD (DT, RF, GB) y muestra la Tabla 2. |
+| **Caso de uso** | Predecir si conviene regar un parque urbano en el Cono Sur de Lima |
+| **Tipo de problema** | Clasificación binaria |
+| **Target** | `should_irrigate` ∈ {0, 1} |
+| **Dataset** | Sintético calibrado a Lima (FAO-56 + SENAMHI) |
+| **Muestras** | 100 000 |
+| **Modelo edge** | Decision Tree (depth=12) — **99.90% accuracy, 99.77% F1, 7.0 KB en C** |
+| **Generado** | Julio 2026 |
 
-## Flujo de uso
+## Estructura
 
-```powershell
-# 1) Generar el dataset (solo la primera vez, ~5 s)
-.\.venv\Scripts\python.exe dataset\generar_tarp_sintetico.py
-
-# 2) Reentrenar el modelo de produccion
-.\.venv\Scripts\python.exe proyecto_ml_completo.py
-#  -> imprime accuracy, F1, matriz de confusion
-#  -> regenera modelo_edge.h (copiar a backend/ y esp32/ si se quiere actualizar)
-
-# 3) Reproducir la comparativa de la Tabla 2
-.\.venv\Scripts\python.exe modelos\comparativa_modelos.py
-#  -> tarda ~3 min con 100k muestras
+```
+data_mining/
+├── scripts/                            # Scripts ejecutables
+│   ├── generar_dataset.py              # Genera dataset sintético calibrado a Lima
+│   ├── validar_dataset.py              # Análisis de calidad (nulos, correlaciones, rangos)
+│   ├── eda.py                          # 6 gráficos EDA
+│   ├── entrenar_modelos.py             # 29 modelos comparados
+│   ├── exportar_a_c.py                 # DT/ensembles → header C optimizado
+│   └── grafico_comparativa.py          # 2 gráficos de comparativa
+│
+├── datasets/
+│   ├── raw/                            # Vacío (no se commitea)
+│   ├── processed/
+│   │   └── parque_riego.csv            # 100k muestras, 7 cols
+│   └── INVESTIGACION_DATASETS.md       # Por qué dataset sintético
+│
+├── models/
+│   ├── modelo_edge.pkl                 # Modelo sklearn (DT depth=12)
+│   └── modelo_edge.h                   # Header C para ESP32 (7.0 KB, 100% parity)
+│
+├── reports/                            # Outputs visuales
+│   ├── 01_target_distribucion.png
+│   ├── 02_features_distribucion.png
+│   ├── 03_correlaciones.png
+│   ├── 04_tasa_regar.png
+│   ├── 05_features_vs_target.png
+│   ├── 06_pairplot.png
+│   ├── 07_comparativa_modelos.png
+│   ├── 08_tradeoff_accuracy_size.png
+│   ├── comparativa_modelos.csv
+│   └── comparativa_modelos.json
+│
+├── notebooks/                          # Jupyter (a llenar después)
+│
+├── PROCEDIMIENTO.md                    # Paso a paso de todo el data mining
+├── SENSORES.md                         # Selección de sensores + pinout + BOM
+└── README.md                           # Este archivo
 ```
 
-## Donde se usa el modelo
+## Pipeline (ejecutable)
 
-- `backend/modelo_edge.h` -- se carga en `app.py` para los tests
-- `esp32/sketch.ino`     -- se compila dentro del firmware del ESP32
+```bash
+# 1. Activar el entorno
+.venv\Scripts\Activate.ps1              # Windows
+# o: source .venv/bin/activate         # Linux/Mac
 
-Cada vez que reentrenas, copia el nuevo `modelo_edge.h` a las dos carpetas
-anteriores:
+# 2. Generar el dataset
+python data_mining/scripts/generar_dataset.py --n 100000
 
-```powershell
-Copy-Item modelo_edge.h ..\backend\modelo_edge.h -Force
-Copy-Item modelo_edge.h ..\esp32\modelo_edge.h -Force
-# (esp32/modelo_edge.h se copia automaticamente desde backend/modelo_edge.h
-#  en cada build.ps1, asi que normalmente no hace falta manual)
+# 3. Validar la calidad
+python data_mining/scripts/validar_dataset.py
+
+# 4. Generar el EDA visual (6 gráficos)
+python data_mining/scripts/eda.py
+
+# 5. Entrenar y comparar 29 modelos
+python data_mining/scripts/entrenar_modelos.py
+
+# 6. Exportar el ganador a C
+python data_mining/scripts/exportar_a_c.py
+
+# 7. Generar comparativa visual
+python data_mining/scripts/grafico_comparativa.py
 ```
 
-## Donde queda el dataset
+## Features del modelo (5)
 
-- `data_mining/dataset/TARP.csv` (100,000 filas, ~13 MB)
+| # | Feature | Rango | Origen | Correlación con target |
+|---|---|---|---|---|
+| 1 | `soil_moisture` | 0–100 % | Sensor capacitivo (HW-080) | **-0.462** |
+| 2 | `air_temperature` | 10–35 °C | DHT22 | +0.106 |
+| 3 | `air_humidity` | 30–100 % | DHT22 | -0.082 |
+| 4 | `hour_of_day` | 0–23 | NTP via WiFi | +0.158 |
+| 5 | `month` | 1–12 | NTP via WiFi | -0.162 |
 
-Esta excluido del repo (ver `.gitignore`) porque se regenera. Si queres
-usar el dataset real, ponelo en `data_mining/dataset/TARP.csv` y el script
-lo detecta automaticamente (variable de entorno `TARP_CSV`).
+## Comparativa de modelos (top 5)
+
+| Modelo | Accuracy | F1 | Size (KB) | ¿Cabe en ESP32? |
+|---|---|---|---|---|
+| **DT_depth12** ✅ | **0.9990** | **0.9977** | **19.1 → 7.0 C** | ✅ 14% presupuesto |
+| DT_unlimited | 0.9990 | 0.9978 | 21.5 | ✅ pero más grande |
+| XGB_n50_d6 | 0.9995 | 0.9989 | 117.1 | ❌ excede 50 KB |
+| RF_n5_d8 | 0.9965 | 0.9923 | 64.0 | ❌ excede 50 KB |
+| DT_depth8 | 0.9979 | 0.9953 | 9.1 → 4.1 C | ✅ pero peor accuracy |
+
+Ver `reports/comparativa_modelos.csv` para la tabla completa (29 modelos).
+
+## Modelo edge seleccionado: DT_depth12
+
+**Justificación**:
+- **99.90% accuracy** — mejor resultado que cabe en ESP32.
+- **7.0 KB en C** — solo 14% del presupuesto de 50 KB del flash.
+- **Sin dependencias** — solo `me_predict()` con arrays estáticos en PROGMEM.
+- **Explicable** — cada decisión es trazable por el árbol.
+- **Compatible con inferencia offline** — el ESP32 decide sin llamar a la nube.
+- **Mejora significativa sobre depth=8**: +0.11% accuracy.
+
+## Exportación a C
+
+El header (`data_mining/models/modelo_edge.h`) contiene:
+- 5 macros `ME_*` para indexar features
+- 5 arrays `static const` (feature, threshold, left, right, value)
+- 1 función `me_predict_tree_0()` recursiva inline
+- 1 función wrapper `me_predict(float features[5]) → int8_t`
+- 100% parity con sklearn verificado en 2000 muestras aleatorias
+
+```c
+float arr[5] = {soil_moisture, air_temperature, air_humidity,
+                (float)hour_of_day, (float)month};
+int8_t should_irrigate = me_predict(arr);   // 0 = no regar, 1 = regar
+```
+
+## Documentación detallada
+
+- **`PROCEDIMIENTO.md`** — paso a paso de cada fase (investigación, generación, EDA, entrenamiento, exportación)
+- **`SENSORES.md`** — selección de sensores, BOM, pinout ESP32, esquema eléctrico
+- **`datasets/INVESTIGACION_DATASETS.md`** — por qué dataset sintético
+- **`reports/`** — 8 gráficos PNG + CSV + JSON con todas las métricas
+
+## Próximos pasos
+
+1. ✅ **Verificación con el usuario** (modelo + sensores)
+2. ⏭️ Integrar `modelo_edge.h` en sketch.ino de Wokwi (offline-first)
+3. ⏭️ Backend Convex + Next.js
+4. ⏭️ Frontend

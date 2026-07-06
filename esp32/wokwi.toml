@@ -4,8 +4,8 @@ firmware = "build/staging.ino.elf"
 elf      = "build/staging.ino.elf"
 
 [[networks]]
-type = "wifi"
-ssid = "Wokwi-GUEST"
+type     = "wifi"
+ssid     = "Wokwi-GUEST"
 password = ""
 
 [runtime]
