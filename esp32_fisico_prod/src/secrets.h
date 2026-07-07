@@ -9,8 +9,8 @@
 #ifndef SECRETS_H
 #define SECRETS_H
 
-#define WIFI_SSID     "Note 14"
-#define WIFI_PASSWORD "idiomas123"
+#define WIFI_SSID     "RedESP32"
+#define WIFI_PASSWORD "proyectoriego32"
 #define CONVEX_URL    "https://industrious-clownfish-507.convex.site"
 #define NODE_ID       "ESP32_FISICO_01"
 #define CONVEX_API_KEY  ""
