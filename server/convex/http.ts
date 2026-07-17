@@ -28,7 +28,7 @@ http.route({
         const body = await request.json();
         const {
             node_id, soil_moisture, air_temperature, air_humidity,
-            hour_of_day, month, valve_decision, source, timestamp, firmware,
+            rain, hour_of_day, month, valve_decision, source, timestamp, firmware,
         } = body;
 
         if (!node_id || typeof soil_moisture !== "number") {
@@ -42,10 +42,14 @@ http.route({
         ? new Date(timestamp).getTime() || now
         : (typeof timestamp === "number" ? timestamp : now);
 
+    // Valor por defecto para rain si no se envia (compatibilidad hacia atras)
+    const rainValue = typeof rain === "number" ? rain : 0;
+
     // 1) Insertar en tabla telemetry
     await ctx.runMutation(api.mutations.insertTelemetry, {
         node_id, timestamp: ts,
         soil_moisture, air_temperature, air_humidity,
+        rain: rainValue,
         hour_of_day, month,
         valve_decision, source,
         firmware, received_at: now,
@@ -55,6 +59,7 @@ http.route({
     await ctx.runMutation(api.mutations.upsertState, {
         node_id, timestamp: ts,
         soil_moisture, air_temperature, air_humidity,
+        rain: rainValue,
         valve_state: valve_decision,
         last_decision_source: source,
         edge_signal: valve_decision,

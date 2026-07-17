@@ -53,9 +53,26 @@ Todos los componentes listados abajo YA ESTÁN LISTOS para conectar. No se requi
 
 Arquitectura de Potencia
 ========================
-IMPORTANTE: El relé SEPARA galvánicamente los dos circuitos:
+IMPORTANTE: El relé SEPARA galvánicamente los dos circuitos.
 
- CIRCUITO DE CONTROL (5V del ESP32)
+CADENA DE ALIMENTACIÓN (NUEVA):
+┌─────────────────────────────────────────────────────────────────┐
+│  Batería (powerbank o batería USB)                             │
+│    │                                                           │
+│    ▼                                                           │
+│  Cable USB → Hembra microUSB (plaquita)                        │
+│    │                                                           │
+│    ▼                                                           │
+│  Elevador MT3608 (5V → 12V)                                    │
+│    │                                                           │
+│    ▼                                                           │
+│  RELÉ canal 1 (COM ↔ NO cuando activo)                        │
+│    │                                                           │
+│    ▼                                                           │
+│  Macho DC 12V → Bomba / Electroválvula 12V                     │
+└─────────────────────────────────────────────────────────────────┘
+
+CIRCUITO DE CONTROL (5V del ESP32 — USB #1)
  ┌─────────────────────────────────┐
  │ ESP32 (USB #1 5V)              │
  │   ├── 5V ──→ VCC relé          │
@@ -73,14 +90,18 @@ IMPORTANTE: El relé SEPARA galvánicamente los dos circuitos:
          ▼
  CIRCUITO DE POTENCIA (12V)
  ┌─────────────────────────────────┐
- │ MT3608 (USB #2 5V → 12V OUT)   │
+ │ MT3608 (elevador)               │
  │   ├── OUT+ ──→ COM relé        │
- │   └── OUT- ──→ Jack DC manga   │
+ │   └── OUT- ──→ cable negativo  │
  │                                 │
- │ NO relé ──→ Jack DC centro (+) │
+ │ NO relé ──→ cable positivo 12V │
  │                                 │
- │ Jack DC → Bomba o Válvula 12V  │
+ │ → Bomba o Válvula 12V          │
  └─────────────────────────────────┘
+
+NOTA: La hembra microUSB con plaquita facilita la conexión sin soldar
+directamente al MT3608. Solo conecta los cables de la plaquita a VIN+/VIN-
+del elevador.
 
 NO se requiere tierra común entre ESP32 y MT3608. El relé aisla los circuitos.
 
@@ -120,23 +141,25 @@ HW-103 (módulo comparador):
   DO → GPIO 6
   (AO no se usa)
 
-FASE 3 — Relé canal 1
----------------------
+FASE 3 — Relé canal 1 (control)
+---------------------------------
   VCC relé → 5V del ESP32
   GND relé → riel GND
   IN1 relé → GPIO 8
 
-FASE 4 — Cableado de potencia 12V (SOLO estos)
-----------------------------------------------
-  OUT+ MT3608 → COM relé (canal 1)
-  NO relé → centro (+) Jack DC
-  OUT- MT3608 → manga (-) Jack DC
+FASE 4 — Cadena de potencia 12V (NUEVO)
+----------------------------------------
+  1. Batería/Powerbank → cable USB microUSB → hembra microUSB
+  2. Plaquita hembra microUSB → cables → MT3608 VIN+/VIN-
+  3. MT3608 OUT+ → COM relé (canal 1)
+  4. MT3608 OUT- → cable negativo (directo a bomba)
+  5. NO relé → cable positivo 12V (a bomba)
+  6. Cables 12V → Macho DC → Bomba/Electroválvula
 
 FASE 5 — Conexión final
 ------------------------
 1. USB #1 → ESP32 (5V control)
-2. USB #2 → MT3608 (5V entrada, 12V salida)
-3. Jack DC → Bomba o Electroválvula 12V
+2. Batería → Hembra microUSB → MT3608 → Relé → Macho DC → Bomba
 
 Funcionamiento del Relé
 ======================
@@ -164,10 +187,13 @@ BOM Real
 7  Jack DC macho verde     ✅
 8  Cables Dupont M-M y M-H ✅
 9  10kΩ resistores         ✅ (spare, no necesarios)
+10 Hembra microUSB + plaquita ✅ (NUEVO - facilita soldar)
+11 Cable USB a microUSB      ✅ (NUEVO - conexión batería)
 
 Pendiente de confirmar
 ======================
 - Electroválvula 12V o Bomba 12V (¿tienes?)
+- Batería o powerbank (¿cuál usas?)
 - Carcasa IP65
 - Manguera, gotero, cinta teflón
 - Prensaestopas para cables

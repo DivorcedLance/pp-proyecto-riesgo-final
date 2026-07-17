@@ -43,6 +43,7 @@ export default defineSchema({
     soil_moisture: v.number(),
     air_temperature: v.number(),
     air_humidity: v.number(),
+    rain: v.number(),              // 0 = sin lluvia, 1 = lluvia detectada (sensor digital)
     hour_of_day: v.number(),
     month: v.number(),
     valve_decision: v.union(v.literal(0), v.literal(1)),
@@ -62,6 +63,7 @@ export default defineSchema({
     soil_moisture: v.number(),
     air_temperature: v.number(),
     air_humidity: v.number(),
+    rain: v.number(),              // ultimo valor del sensor de lluvia (0 o 1)
     valve_state: v.union(v.literal(0), v.literal(1)),
     last_decision_source: v.string(),
     edge_signal: v.number(),
